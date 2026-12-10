@@ -7,32 +7,32 @@
   {
     "name": "Alert",
     "path": "./dist/esm/components/composition/Alert/Alert.js",
-    "limit": "3 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "Avatar",
     "path": "./dist/esm/components/basic/Avatar/Avatar.js",
-    "limit": "3 KB"
+    "limit": "2 KB"
   },
   {
     "name": "Badge",
     "path": "./dist/esm/components/basic/Badge/Badge.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Breadcrumb",
     "path": "./dist/esm/components/basic/Breadcrumb/Breadcrumb.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Button",
     "path": "./dist/esm/components/basic/Button/Button.js",
-    "limit": "3 KB"
+    "limit": "2 KB"
   },
   {
     "name": "Card",
     "path": "./dist/esm/components/interactive/Card/Card.js",
-    "limit": "3 KB"
+    "limit": "2.25 KB"
   },
   {
     "name": "Checkbox",
@@ -42,7 +42,7 @@
   {
     "name": "Combobox",
     "path": "./dist/esm/components/composition/Combobox/Combobox.js",
-    "limit": "4 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "ContextMenu",
@@ -57,22 +57,22 @@
   {
     "name": "Divider",
     "path": "./dist/esm/components/basic/Divider/Divider.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Drawer",
     "path": "./dist/esm/components/composition/Drawer/Drawer.js",
-    "limit": "3 KB"
+    "limit": "2.25 KB"
   },
   {
     "name": "Dropdown",
     "path": "./dist/esm/components/interactive/Dropdown/Dropdown.js",
-    "limit": "5 KB"
+    "limit": "4.25 KB"
   },
   {
     "name": "Form",
     "path": "./dist/esm/components/composition/Form/Form.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Input",
@@ -82,17 +82,17 @@
   {
     "name": "Label",
     "path": "./dist/esm/components/basic/Label/Label.js",
-    "limit": "2 KB"
+    "limit": "1 KB"
   },
   {
     "name": "Modal",
     "path": "./dist/esm/components/interactive/Modal/Modal.js",
-    "limit": "4 KB"
+    "limit": "3.5 KB"
   },
   {
     "name": "Pagination",
     "path": "./dist/esm/components/interactive/Pagination/Pagination.js",
-    "limit": "3 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "Popover",
@@ -102,7 +102,7 @@
   {
     "name": "Progress",
     "path": "./dist/esm/components/basic/Progress/Progress.js",
-    "limit": "3 KB"
+    "limit": "1.75 KB"
   },
   {
     "name": "RadioGroup",
@@ -112,12 +112,12 @@
   {
     "name": "Sidebar",
     "path": "./dist/esm/components/composition/Sidebar/SidebarUnified.js",
-    "limit": "4 KB"
+    "limit": "1 KB"
   },
   {
     "name": "Skeleton",
     "path": "./dist/esm/components/basic/Skeleton/Skeleton.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Slider",
@@ -127,17 +127,17 @@
   {
     "name": "Spinner",
     "path": "./dist/esm/components/basic/Spinner/Spinner.js",
-    "limit": "2 KB"
+    "limit": "1.25 KB"
   },
   {
     "name": "Stepper",
     "path": "./dist/esm/components/basic/Stepper/Stepper.js",
-    "limit": "3 KB"
+    "limit": "2 KB"
   },
   {
     "name": "Switch",
     "path": "./dist/esm/components/basic/Switch/Switch.js",
-    "limit": "3 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "Table",
@@ -162,12 +162,12 @@
   {
     "name": "OTPInput",
     "path": "./dist/esm/components/basic/OTPInput/OTPInput.js",
-    "limit": "3 KB"
+    "limit": "2.5 KB"
   },
   {
     "name": "Tooltip",
     "path": "./dist/esm/components/composition/Tooltip/Tooltip.js",
-    "limit": "4 KB"
+    "limit": "3.25 KB"
   },
   {
     "name": "UseAnchoredPosition",
@@ -177,36 +177,41 @@
   {
     "name": "UseModal",
     "path": "./dist/esm/hooks/useModal.js",
-    "limit": "2 KB"
+    "limit": "1 KB"
   },
   {
     "name": "TreeView",
     "path": "./dist/esm/components/interactive/TreeView/TreeView.js",
-    "limit": "4 KB"
+    "limit": "2 KB"
   },
   {
     "name": "FileUpload",
     "path": "./dist/esm/components/interactive/FileUpload/FileUpload.js",
-    "limit": "4 KB"
+    "limit": "2.75 KB"
   },
   {
     "name": "CommandPalette",
     "path": "./dist/esm/components/interactive/CommandPalette/CommandPalette.js",
-    "limit": "4 KB"
+    "limit": "3.25 KB"
   },
   {
     "name": "Carousel",
     "path": "./dist/esm/components/interactive/Carousel/Carousel.js",
-    "limit": "3 KB"
+    "limit": "2.25 KB"
   },
   {
     "name": "Rating",
     "path": "./dist/esm/components/interactive/Rating/Rating.js",
-    "limit": "3 KB"
+    "limit": "2 KB"
   },
   {
     "name": "TagInput",
     "path": "./dist/esm/components/composition/TagInput/TagInput.js",
-    "limit": "3 KB"
+    "limit": "2 KB"
+  },
+  {
+    "name": "Themes",
+    "path": "./dist/themes.esm.js",
+    "limit": "6.5 KB"
   }
 ]
