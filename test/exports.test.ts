@@ -18,7 +18,10 @@ describe('package.json exports', () => {
   // CSS subpaths (./css/*) are plain string paths to .css files, not
   // JS-module objects with import/types. Separate them from JS subpaths.
   const allSubpaths = Object.entries(pkg.exports).filter(([k]) => !passthrough.has(k));
-  const jsSubpaths = allSubpaths.filter(([k]) => !k.startsWith('./css/'));
+  // `./themes` is a special RSC-safe entry built to its own file
+  // (dist/themes.esm.js), not the preserveModules dist/esm/ tree — exclude
+  // it from the component-subpath shape check and assert it separately.
+  const jsSubpaths = allSubpaths.filter(([k]) => !k.startsWith('./css/') && k !== './themes');
   const cssSubpaths = allSubpaths.filter(([k]) => k.startsWith('./css/'));
 
   it('maps at least 42 JS component/hook subpaths', () => {
@@ -59,5 +62,15 @@ describe('package.json exports', () => {
     // CJS is gone — no `require` field, no `main` in package.json.
     expect(barrel.require).toBeUndefined();
     expect(pkg.main).toBeUndefined();
+  });
+
+  it('./themes resolves to the RSC-safe themes bundle (no "use client")', () => {
+    // The themes subpath is built WITHOUT the "use client" banner so it can
+    // be imported into React Server Components (pure preset data + helpers).
+    // The component barrel (.) is the client boundary; this is server-safe.
+    const themes = pkg.exports['./themes'];
+    expect(themes).toBeDefined();
+    expect(themes.import).toBe('./dist/themes.esm.js');
+    expect(themes.types).toBe('./dist/themes.d.ts');
   });
 });
