@@ -12,8 +12,8 @@
 }
 .rating-component:focus-visible {
   outline: 2px solid var(--rating-custom-accent, var(--rating-accent));
-  outline-offset: 4px;
-  border-radius: var(--radius-sm, 4px);
+  outline-offset: var(--spacing-xs, 0.25rem);
+  border-radius: var(--border-radius-sm, 4px);
 }
 .rating-component--readonly,
 .rating-component--disabled {
@@ -23,22 +23,22 @@
   opacity: 0.5;
 }
 .rating-component--sm .rating-component__star {
-  width: 16px;
-  height: 16px;
+  width: var(--spacing-md, 1rem);
+  height: var(--spacing-md, 1rem);
 }
 .rating-component--md .rating-component__star {
-  width: 24px;
-  height: 24px;
+  width: var(--spacing-lg, 1.5rem);
+  height: var(--spacing-lg, 1.5rem);
 }
 .rating-component--lg .rating-component__star {
-  width: 32px;
-  height: 32px;
+  width: var(--spacing-xl, 2rem);
+  height: var(--spacing-xl, 2rem);
 }
 
 .rating-component__star {
   transition:
-    color 0.12s,
-    transform 0.12s;
+    color var(--transition-fast, 0.15s),
+    transform var(--transition-fast, 0.15s);
   flex-shrink: 0;
 }
 .rating-component__star--filled {
