@@ -24,6 +24,11 @@ const singleFileBuild = {
       file: pkg.module,
       format: 'esm',
       sourcemap: true,
+      // "use client" marks this entry as a React Client Component boundary:
+      // every MorphUI component uses forwardRef/memo (+ many use hooks), so
+      // none are RSC-safe. This lets consumers import components into RSC
+      // trees. Pure theme data has its own server-safe subpath (./themes).
+      banner: '"use client";',
     },
   ],
   plugins: [
@@ -62,6 +67,11 @@ const preserveModulesBuild = {
     preserveModules: true,
     preserveModulesRoot: 'src',
     entryFileNames: '[name].js',
+    // Each per-component subpath entry (morphui-react/<name>) is a client
+    // boundary for the same reason as config 1 — components use hooks/
+    // forwardRef/memo. The banner is harmless on shared internal modules
+    // (only the imported entry's directive defines the boundary).
+    banner: '"use client";',
   },
   plugins: [
     ...sharedPlugins(),
@@ -86,4 +96,30 @@ const preserveModulesBuild = {
   external,
 };
 
-module.exports = [singleFileBuild, preserveModulesBuild];
+// Config 3 — RSC-safe themes entry: `morphui-react/themes`.
+// Exports ONLY the pure theme preset data + helpers (no hooks, no
+// forwardRef/memo, no browser globals). Built WITHOUT a "use client" banner
+// so it can be imported into React Server Components (e.g. to define a theme
+// server-side). Declarations come from `build:types` (tsc); this config
+// emits JS only, mirroring the preserveModules config's declaration:false.
+const themesBuild = {
+  input: 'src/themes.ts',
+  output: {
+    file: 'dist/themes.esm.js',
+    format: 'esm',
+    sourcemap: true,
+    // No banner: this is intentionally NOT a client boundary.
+  },
+  plugins: [
+    ...sharedPlugins(),
+    typescript({
+      tsconfig: './tsconfig.build.json',
+      declaration: false,
+      declarationDir: undefined,
+      outDir: 'dist',
+    }),
+  ],
+  external,
+};
+
+module.exports = [singleFileBuild, preserveModulesBuild, themesBuild];

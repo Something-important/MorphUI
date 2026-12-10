@@ -111,6 +111,10 @@
       "types": "./dist/components/index.d.ts",
       "import": "./dist/index.esm.js"
     },
+    "./themes": {
+      "types": "./dist/themes.d.ts",
+      "import": "./dist/themes.esm.js"
+    },
     "./css": "./dist/morphui.css",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json",
